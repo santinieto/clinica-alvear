@@ -1,0 +1,12 @@
+node_modules/
+*.log
+*.pyc
+*.db
+__pycache__/
+/django_wsgi.py
+/Django
+django/.env
+/django/requirements.txt
+
+/backend/venv/
+/backend/uploads/
