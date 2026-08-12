@@ -10,3 +10,4 @@ django/.env
 
 /backend/venv/
 /backend/uploads/
+/venv/

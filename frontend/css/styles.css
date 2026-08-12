@@ -30,9 +30,37 @@
     --warning: #F59E0B;
     --warning-light: #FEF3C7;
     --danger: #EF4444;
-    --danger-light: #FEE2E2;
+    --danger-light: #f9c9c9;
     --info: #3B82F6;
     --info-light: #DBEAFE;
+    --waiting-light: #686ceb;
+    --calling-light: #cb6ef0;
+
+    /* ---- Estados de turno ---- */
+    --status-pending-bg: #FEF3C7;
+    --status-pending-text: #92400E;
+    --status-pending-border: #F59E0B;
+
+    --status-confirmed-bg: #DBEAFE;
+    --status-confirmed-text: #1E3A8A;
+    --status-confirmed-border: #3B82F6;
+
+    --status-completed-bg: #D1FAE5;
+    --status-completed-text: #065F46;
+    --status-completed-border: #10B981;
+
+    --status-cancelled-bg: #FEE2E2;
+    --status-cancelled-text: #991B1B;
+    --status-cancelled-border: #EF4444;
+
+    /* ---- Estados operativos ---- */
+    --status-calling-bg: #EDE9FE;
+    --status-calling-text: #5B21B6;
+    --status-calling-border: #7C3AED;
+
+    --status-waiting-bg: #E2E8F0;
+    --status-waiting-text: #334155;
+    --status-waiting-border: #64748B;
 
     /* Texto */
     --text: #1E293B;
@@ -560,6 +588,18 @@ h4 { font-size: 1.1rem; font-weight: 600; }
     animation: fadeIn 0.3s ease;
 }
 
+.panel-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-color);
+}
+
+.panel-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
 /* ==========================
    CARDS
    ========================== */
@@ -692,20 +732,48 @@ table tbody tr:last-child td { border-bottom: none; }
     font-size: 0.75rem;
     font-weight: 600;
     white-space: nowrap;
+
+    /* base reutilizable */
+    background: var(--bg-status);
+    color: var(--text-status);
 }
-.badge-pendiente { background: var(--warning-light); color: #92400E; }
-.badge-confirmado { background: var(--success-light); color: #065F46; }
-.badge-en_espera { background: #CCFBF1; color: #115E59; } /* Teal */
-.badge-llamando { 
-    background: #EDE9FE; color: #5B21B6; /* Purple */
-    animation: pulse-soft 2s infinite;
+
+/* Estados de turno */
+.badge-pendiente {
+    --bg-status: var(--status-pending-bg);
+    --text-status: var(--status-pending-text);
 }
-.badge-cancelado { background: var(--danger-light); color: #991B1B; }
-.badge-completado { background: var(--info-light); color: #1E40AF; }
+
+.badge-confirmado {
+    --bg-status: var(--status-confirmed-bg);
+    --text-status: var(--status-confirmed-text);
+}
+
+.badge-completado {
+    --bg-status: var(--status-completed-bg);
+    --text-status: var(--status-completed-text);
+}
+
+.badge-cancelado {
+    --bg-status: var(--status-cancelled-bg);
+    --text-status: var(--status-cancelled-text);
+}
+
+/* Estados operativos */
+.badge-en_espera {
+    --bg-status: var(--status-waiting-bg);
+    --text-status: var(--status-waiting-text);
+}
+
+.badge-llamando {
+    --bg-status: var(--status-calling-bg);
+    --text-status: var(--status-calling-text);
+    animation: pulse-soft 1.5s infinite;
+}
 
 @keyframes pulse-soft {
     0% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.8; transform: scale(1.05); }
+    50% { opacity: 0.8; transform: scale(1.1); }
     100% { opacity: 1; transform: scale(1); }
 }
 
@@ -928,10 +996,84 @@ table tbody tr:last-child td { border-bottom: none; }
     white-space: nowrap;
 }
 .cal-appointment:hover { filter: brightness(0.95); transform: scale(1.02); }
-.cal-appointment.pendiente { background: var(--warning-light); color: #92400E; border-left: 3px solid var(--warning); }
-.cal-appointment.confirmado { background: var(--success-light); color: #065F46; border-left: 3px solid var(--success); }
+/* .cal-appointment.pendiente { background: var(--warning-light); color: #92400E; border-left: 3px solid var(--warning); }
+.cal-appointment.confirmado { background: var(--info-light); color: #065F46; border-left: 3px solid var(--success); }
 .cal-appointment.cancelado { background: var(--danger-light); color: #991B1B; border-left: 3px solid var(--danger); opacity: 0.6; }
-.cal-appointment.completado { background: var(--info-light); color: #1E40AF; border-left: 3px solid var(--info); }
+.cal-appointment.completado { background: var(--success-light); color: #1E40AF; border-left: 3px solid var(--info); }
+.cal-appointment.llamando {
+    background: var(--calling-light);
+    color: #5B21B6; /* Purple */
+    /* border-left: 3px solid var(--calling);
+    animation: pulse-soft 2s infinite;
+}
+.cal-appointment.en_espera { background: var(--waiting-light); color: #1b1a7b; border-left: 3px solid var(--waiting); } */ */
+
+.cal-appointment.pendiente {
+    background: var(--status-pending-bg);
+    color: var(--status-pending-text);
+    border-left: 3px solid var(--status-pending-border);
+}
+
+.cal-appointment.confirmado {
+    background: var(--status-confirmed-bg);
+    color: var(--status-confirmed-text);
+    border-left: 3px solid var(--status-confirmed-border);
+}
+
+.cal-appointment.completado {
+    background: var(--status-completed-bg);
+    color: var(--status-completed-text);
+    border-left: 3px solid var(--status-completed-border);
+}
+
+.cal-appointment.cancelado {
+    background: var(--status-cancelled-bg);
+    color: var(--status-cancelled-text);
+    border-left: 3px solid var(--status-cancelled-border);
+    opacity: 0.6;
+}
+
+/* Estados dinámicos */
+.cal-appointment.llamando {
+    background: var(--status-calling-bg);
+    color: var(--status-calling-text);
+    border-left: 3px solid var(--status-calling-border);
+    animation: pulse-soft 1.5s infinite;
+}
+
+.cal-appointment.en_espera {
+    background: var(--status-waiting-bg);
+    color: var(--status-waiting-text);
+    border-left: 3px solid var(--status-waiting-border);
+}
+
+.cal-appointment::before {
+    margin-right: 4px;
+}
+
+.cal-appointment.confirmado::before {
+    content: "✔";
+}
+
+.cal-appointment.pendiente::before {
+    content: "⏳";
+}
+
+.cal-appointment.cancelado::before {
+    content: "✖";
+}
+
+.cal-appointment.completado::before {
+    content: "✓";
+}
+
+.cal-appointment.llamando::before {
+    content: "📞";
+}
+
+.cal-appointment.en_espera::before {
+    content: "⏱";
+}
 
 /* ==========================
    TOAST NOTIFICATIONS
@@ -1093,6 +1235,66 @@ table tbody tr:last-child td { border-bottom: none; }
 }
 
 /* ==========================
+   HISTORY
+   ========================== */
+.history-timeline {
+    border-left: 2px solid var(--border-color);
+    margin-left: 12px;
+    padding-left: 24px;
+}
+
+.history-item {
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.history-item::before {
+    content: '';
+    position: absolute;
+    left: -31px;
+    top: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    border: 3px solid white;
+}
+
+/* ==========================
+   APPOINTMENT
+   ========================== */
+.appointment-card {
+    border: 1px solid var(--border-color);
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.appointment-card:hover {
+    border-color: var(--primary-color);
+    background: var(--bg-color);
+    transform: translateY(-2px);
+}
+
+.appointment-card.active {
+    border-color: var(--primary-color);
+    background: #E8F1FB;
+    box-shadow: 0 0 0 2px rgba(26, 95, 168, 0.2);
+}
+
+.appointment-time {
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+}
+
+/* ==========================
    PATIENT PORTAL — APPOINTMENT STEPS
    ========================== */
 .steps-container {
@@ -1241,6 +1443,71 @@ table tbody tr:last-child td { border-bottom: none; }
 .p-1 { padding: 0.5rem; }
 .p-2 { padding: 1rem; }
 .hidden { display: none !important; }
+.split-layout {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 24px;
+    height: calc(100vh - 100px);
+    padding: 0 24px 24px 24px;
+    box-sizing: border-box;
+}
+
+.agenda-panel,
+.consultorio-panel {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.upload-area {
+    border: 2px dashed var(--border-color);
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    cursor: pointer;
+    background: #f9fbfc;
+    transition: border-color 0.3s;
+}
+
+.upload-area:hover {
+    border-color: var(--primary-color);
+}
+
+.attachment-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #E8F1FB;
+    color: var(--primary-color);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    margin-top: 8px;
+    font-size: 0.9rem;
+}
+
+.attachment-link:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-light);
+}
+
+.empty-state i {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
 
 /* ==========================
    RESPONSIVE
@@ -1299,4 +1566,81 @@ table tbody tr:last-child td { border-bottom: none; }
     .page-content {
         padding: 1rem;
     }
+}
+
+/* ==========================
+   DOCTOR VIEW — SEARCH CARD
+   ========================== */
+.search-card {
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.search-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.search-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-title i {
+    color: #3b82f6;
+}
+
+/* Input container */
+.search-input-wrapper {
+    position: relative;
+    width: 320px;
+    max-width: 100%;
+}
+
+/* Icon inside input */
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+/* Input style */
+.search-input {
+    width: 100%;
+    padding: 10px 12px 10px 36px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    background-color: #f9fafb;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+/* Hover */
+.search-input:hover {
+    border-color: #cbd5e1;
+}
+
+/* Focus */
+.search-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Placeholder */
+.search-input::placeholder {
+    color: #9ca3af;
 }

@@ -1,7 +1,7 @@
-fastapi==0.99.1
-uvicorn==0.23.2
+fastapi==0.115.0
+uvicorn==0.30.6
 sqlalchemy==2.0.23
-pydantic[email]==1.10.13
+pydantic[email]==2.9.2
 PyJWT==2.8.0
 passlib[bcrypt]==1.7.4
 bcrypt==3.2.2
